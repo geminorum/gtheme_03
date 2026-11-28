@@ -5,7 +5,7 @@ class gThemeTheme extends gThemeModuleCore
 
 	protected $ajax = TRUE;
 
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
 			'cleanup'           => FALSE,                            // @SEE: `gNetwork` Optimize

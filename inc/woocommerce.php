@@ -6,7 +6,7 @@ class gThemeWooCommerce extends gThemeModuleCore
 	protected $ajax = TRUE;
 
 	// https://developer.woocommerce.com/docs/classic-theme-development-handbook/
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
 			'product_gallery' => TRUE,
@@ -22,7 +22,7 @@ class gThemeWooCommerce extends gThemeModuleCore
 		], $settings );
 
 		if ( ! gThemeWordPress::isPluginActive( 'woocommerce/woocommerce.php' ) )
-			return FALSE;
+			return;
 
 		$this->filter( 'body_class' );
 

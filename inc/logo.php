@@ -5,11 +5,11 @@ class gThemeLogo extends gThemeModuleCore
 
 	protected $ajax = TRUE;
 
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
-			'customizer' => FALSE,
 			'custom_support' => $childless ?? FALSE,
+			'customizer'     => $childless ?? FALSE,
 		], $settings );
 
 		if ( $args['custom_support'] )
@@ -43,12 +43,12 @@ class gThemeLogo extends gThemeModuleCore
 		return FALSE !== add_theme_support( 'custom-logo', $args );
 	}
 
-	public function sanitize_callback_type_checkbox( $value )
+	public function sanitize_callback_type_checkbox( mixed $value ): bool
 	{
 		return (bool) $value;
 	}
 
-	public function customize_register( $manager )
+	public function customize_register( object $manager ): void
 	{
 		$setting = 'logo_with_title';
 		$manager->add_setting( $setting, [
@@ -120,9 +120,10 @@ wp.customize('blogdescription', function (value) {
 
 	public static function custom( $context = NULL, $before = '', $after = '', $fallback = NULL )
 	{
-		$context = $context ?? 'main';
-		$title   = get_theme_mod( 'logo_with_title', gThemeOptions::info( 'custom_logo_with_title', FALSE ) );
-		$desc    = get_theme_mod( 'logo_with_desc', gThemeOptions::info( 'custom_logo_with_desc', FALSE ) );
+		$context ??= 'main';
+
+		$title = self::withTitle();
+		$desc  = self::withDesc();
 
 		// NOTE: avoid using `has_custom_logo()` since has no filter
 		if ( $custom = get_custom_logo() ) {
@@ -166,5 +167,15 @@ wp.customize('blogdescription', function (value) {
 
 			echo $before.$fallback.$after;
 		}
+	}
+
+	public static function withTitle( ?bool $default = NULL ): bool
+	{
+		return (bool) get_theme_mod( 'logo_with_title', gThemeOptions::info( 'custom_logo_with_title', $default ?? FALSE ) );
+	}
+
+	public static function withDesc( ?bool $default = NULL ): bool
+	{
+		return (bool) get_theme_mod( 'logo_with_desc', gThemeOptions::info( 'custom_logo_with_desc', $default ?? FALSE ) );
 	}
 }

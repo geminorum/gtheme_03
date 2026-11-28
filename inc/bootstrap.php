@@ -3,7 +3,7 @@
 class gThemeBootstrap extends gThemeModuleCore
 {
 
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
 			'enhance_forms' => TRUE,
@@ -116,7 +116,7 @@ class gThemeBootstrap extends gThemeModuleCore
 	}
 
 	// NOTE: supports `BS3`/`BS4`/`BS5`
-	public static function navbarBrand( $brand = NULL, $filename = NULL, $class = '' )
+	public static function navbarBrand( mixed $brand = NULL, null|false|string $filename = NULL, string $class = '' ): void
 	{
 		if ( FALSE === $brand )
 			return;
@@ -144,7 +144,7 @@ class gThemeBootstrap extends gThemeModuleCore
 				?: gThemeTemplate::logo( 'navbar', $template, FALSE );
 
 		else if ( 'logo-title' == $brand )
-			$brand = trim( gThemeText::unlinkify( (string) get_custom_logo() ).' '.gThemeOptions::info( 'blog_name', '' ) )
+			$brand = trim( gThemeText::unlinkify( (string) get_custom_logo() ).' '.( gThemeLogo::withTitle( TRUE ) ? gThemeOptions::info( 'blog_name', '' ) : '' ) )
 				?: gThemeTemplate::logo( 'navbar', $template, FALSE, $filename ? '' : ( ' '.$title ) );
 
 		if ( FALSE !== $brand )

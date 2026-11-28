@@ -123,7 +123,7 @@ class gThemeTemplate extends gThemeModuleCore
 	// TODO: default `$context` must be `NULL`
 	public static function logo( $context = 'header', $template = NULL, $verbose = TRUE, $append_template = '' )
 	{
-		$context = $context ?? 'main';
+		$context ??= 'main';
 
 		$default = gThemeOptions::info( 'template_logo',
 			'<a href="{{home_url}}" title="{{{logo_title}}}" rel="home"><img src="{{logo_url_png}}" alt="{{{site_name}}}" fetchpriority="{{fetchpriority}}" /></a>' );

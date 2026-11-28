@@ -26,7 +26,7 @@ class gThemeModuleCore extends gThemeBaseCore
 		$this->setup_actions( $args, $childless );
 	}
 
-	public function setup_actions( $args = [], $childless = NULL ) {}
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void {}
 
 	public function shortcodes( $shortcodes = [] )
 	{

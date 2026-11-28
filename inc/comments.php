@@ -3,7 +3,7 @@
 class gThemeComments extends gThemeModuleCore
 {
 
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
 			'reverse_comments' => FALSE,

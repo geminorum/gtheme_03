@@ -5,7 +5,7 @@ class gThemeEditor extends gThemeModuleCore
 
 	protected $ajax = TRUE;
 
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
 			'css'             => TRUE,    // the editor style
@@ -35,10 +35,9 @@ class gThemeEditor extends gThemeModuleCore
 			add_filter( 'default_content', [ $this, 'default_content' ], 10, 2 );
 	}
 
-	public static function getStyleURL( $asset = 'editor', $group = NULL )
+	public static function getStyleURL( string $asset = 'editor', ?string $group = NULL ): string
 	{
-		if ( is_null( $group ) )
-			$group = gThemeOptions::getGroup();
+		$group ??= gThemeOptions::getGroup();
 
 		$rtl    = gThemeUtilities::isRTL() ? '-rtl' : '';
 		$target = $group.'.'.$asset.$rtl.'.css';
@@ -58,13 +57,13 @@ class gThemeEditor extends gThemeModuleCore
 
 	public function enqueue_block_editor_assets()
 	{
-		$handle = sprintf( '%s-block-styles', $this->base );
+		$handle = sprintf( '%s-block-styles', 'gtheme' );
 
 		wp_enqueue_style( $handle,
 			self::getStyleURL( 'blocks' ),
 			FALSE,
 			GTHEME_CHILD_VERSION,
-			'all'
+			'all',
 		);
 
 		if ( $inline = gThemeColors::getExtraColorsCSS() )
@@ -87,7 +86,7 @@ class gThemeEditor extends gThemeModuleCore
 	}
 
 	// Comma-delimited list of stylesheets to load in `TinyMCE`
-	public function mce_css( $url )
+	public function mce_css( string $url ): string
 	{
 		if ( ! empty( $url ) )
 			$url.= ',';
@@ -95,7 +94,7 @@ class gThemeEditor extends gThemeModuleCore
 		return $url.self::getStyleURL();
 	}
 
-	public function mce_buttons( $buttons )
+	public function mce_buttons( array $buttons ): array
 	{
 		$gtheme_buttons = gThemeOptions::info( 'mce_buttons', [] );
 
@@ -106,7 +105,7 @@ class gThemeEditor extends gThemeModuleCore
 	}
 
 	// Adds `styles` drop-down for the second row
-	public function mce_buttons_2( $buttons )
+	public function mce_buttons_2( array $buttons ): array
 	{
 		if ( gThemeUtilities::isRTL() )
 			$buttons = array_diff( $buttons, [ 'outdent', 'indent' ] );
@@ -119,7 +118,7 @@ class gThemeEditor extends gThemeModuleCore
 		return $buttons;
 	}
 
-	public function tiny_mce_before_init( $settings )
+	public function tiny_mce_before_init( array $settings ): array
 	{
 		// Adds `styles` drop-down content or classes
 		// @SEE: http://www.tinymce.com/wiki.php/Configuration:formats
@@ -145,7 +144,7 @@ class gThemeEditor extends gThemeModuleCore
 	}
 
 	// @REF: http://wordpress.stackexchange.com/a/85071
-	public static function defaultFormats( $extra = [] )
+	public static function defaultFormats( array $extra = [] ): array
 	{
 		return array_merge( [
 			[
@@ -201,9 +200,10 @@ class gThemeEditor extends gThemeModuleCore
 		], $extra );
 	}
 
-	public function default_content( $post_content, $post )
+	public function default_content( string $post_content, object $post ): string
 	{
-		$default = gThemeOptions::info( 'default_content', _x( '[content not available yet]', 'Editor Default Content', 'gtheme' ) );
-		return is_null( $default ) ? $post_content : $default;
+		return gThemeOptions::info( 'default_content',
+			_x( '[content not available yet]', 'Editor Default Content', 'gtheme' ),
+		) ?? $post_content;
 	}
 }

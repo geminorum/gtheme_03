@@ -8,7 +8,7 @@ class gThemeSettings extends gThemeModuleCore
 	private $_settings_uri    = '';
 	private $_settings_parent = '';
 
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
 			'activation_redirect' => FALSE, // redirects to settings after activation

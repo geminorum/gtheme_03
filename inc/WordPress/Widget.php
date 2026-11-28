@@ -28,7 +28,7 @@ class gThemeWidget extends WP_Widget
 		], $this->setup() );
 
 		if ( ! $args['name'] )
-			return FALSE;
+			return; // TODO: log this!
 
 		parent::__construct( static::BASE.'_'.$args['name'], $args['title'], [
 			'description' => $args['desc'],

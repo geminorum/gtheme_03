@@ -5,7 +5,7 @@ class gThemeAdmin extends gThemeModuleCore
 
 	protected $default_user = 0;
 
-	public function setup_actions( $settings = [], $childless = NULL )
+	public function setup_actions( array $settings = [], ?bool $childless = NULL ): void
 	{
 		$args = self::atts( [
 			'set_def_user'          => FALSE, // no longer using this!
