@@ -12,6 +12,7 @@ class gThemeEditor extends gThemeModuleCore
 			'buttons'         => TRUE,
 			'buttons_2'       => TRUE,
 			'advanced_styles' => TRUE,
+			'heading_levels'  => TRUE,
 			'default_content' => FALSE,
 		], $settings );
 
@@ -29,6 +30,9 @@ class gThemeEditor extends gThemeModuleCore
 
 		if ( $args['advanced_styles'] )
 			add_filter( 'tiny_mce_before_init', [ $this, 'tiny_mce_before_init' ], 12 );
+
+		if ( $args['heading_levels'] )
+			add_filter( 'register_block_type_args', [ $this, 'register_block_type_args_heading_levels' ], 10, 2 );
 
 		if ( $args['default_content'] )
 			add_filter( 'default_content', [ $this, 'default_content' ], 10, 2 );
@@ -202,6 +206,18 @@ class gThemeEditor extends gThemeModuleCore
 				'classes' => 'wrap-question',
 			],
 		], $extra );
+	}
+
+	// @ref https://make.wordpress.org/core/2024/10/20/miscellaneous-block-editor-changes-in-wordpress-6-7/#heading-level-curation
+	public function register_block_type_args_heading_levels( array $args, string $block_type ): array
+	{
+		if ( 'core/heading' !== $block_type )
+			return $args;
+
+		// Remove `H1`, `H2`, and `H6`.
+		$args['attributes']['levelOptions']['default'] = [ 3, 4, 5 ];
+
+		return $args;
 	}
 
 	public function default_content( string $post_content, object $post ): string
