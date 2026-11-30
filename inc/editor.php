@@ -17,7 +17,6 @@ class gThemeEditor extends gThemeModuleCore
 
 		if ( $args['css'] ) {
 			add_theme_support( 'editor-style' );
-			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_block_editor_assets' ] );
 			add_action( 'enqueue_block_assets', [ $this, 'enqueue_block_assets' ] );
 			add_filter( 'mce_css', [ $this, 'mce_css' ] );
 		}
@@ -55,7 +54,7 @@ class gThemeEditor extends gThemeModuleCore
 		return $url;
 	}
 
-	public function enqueue_block_editor_assets()
+	public static function enqueueStyle(): string
 	{
 		$handle = sprintf( '%s-block-styles', 'gtheme' );
 
@@ -68,10 +67,15 @@ class gThemeEditor extends gThemeModuleCore
 
 		if ( $inline = gThemeColors::getExtraColorsCSS() )
 			wp_add_inline_style( $handle, $inline );
+
+		return $handle;
 	}
 
-	public function enqueue_block_assets()
+	// @SEE https://make.wordpress.org/core/2021/07/01/block-styles-loading-enhancements-in-wordpress-5-8/
+	public function enqueue_block_assets(): void
 	{
+		self::enqueueStyle();
+
 		if ( is_admin() ) {
 
 			wp_deregister_style( 'wp-block-library-theme' );
